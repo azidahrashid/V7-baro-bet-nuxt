@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm install
+      - run: npm ci
       - name: Generate static site
         run: NUXT_APP_BASE_URL="/${{ github.event.repository.name }}/" npm run generate
       - uses: actions/upload-pages-artifact@v3

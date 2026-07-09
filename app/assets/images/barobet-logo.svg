@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 70" role="img" aria-label="BAROBET">
+  <defs>
+    <linearGradient id="gold" x1="20" x2="240" y1="8" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE48E"/>
+      <stop offset=".5" stop-color="#D49A32"/>
+      <stop offset="1" stop-color="#865617"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="0" x2="1">
+      <stop stop-color="#15110A"/>
+      <stop offset="1" stop-color="#050608"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="6" width="254" height="58" rx="18" fill="url(#dark)" stroke="url(#gold)" stroke-width="2"/>
+  <circle cx="38" cy="35" r="20" fill="#0A0C10" stroke="url(#gold)" stroke-width="3"/>
+  <path d="M29 47V23h13.4c5.2 0 8.7 2.5 8.7 6.6 0 2.6-1.4 4.6-3.7 5.6 2.9.9 4.7 3 4.7 5.8 0 4.4-3.7 7-9.5 7H29Zm7.2-14.4h4.6c1.7 0 2.7-.8 2.7-2.2 0-1.4-1.1-2.2-2.7-2.2h-4.6v4.4Zm0 9.5h5.4c1.9 0 2.9-.9 2.9-2.4s-1-2.4-2.9-2.4h-5.4v4.8Z" fill="url(#gold)"/>
+  <text x="70" y="44" font-family="Arial Black, Pretendard, sans-serif" font-size="27" letter-spacing="2" fill="url(#gold)">BAROBET</text>
+  <text x="72" y="56" font-family="Arial, Pretendard, sans-serif" font-size="8" letter-spacing="3" fill="#d3b16d">PREMIUM GAME UI</text>
+</svg>

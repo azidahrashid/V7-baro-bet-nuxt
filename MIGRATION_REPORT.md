@@ -1,57 +1,122 @@
-# BAROBET Nuxt Migration Report
+# BAROBET Nuxt Migration / Change Report
 
 Generated: 2026-07-10
 Target: `https://baro.bet`
 
-## Status
+## Source inspection result
 
-The public page shell available to crawler access rendered as `Loading...`, which indicates a client-side rendered SPA or a page that requires JavaScript hydration before real content appears.
+The public page exposed to crawler access rendered only a JavaScript loading shell. Public search snippets still exposed stable visible text and routes, including:
 
-Because the current execution environment could not resolve `baro.bet` from the local container, this package includes:
+- `BAROBET`
+- Korean homepage/service copy mentioning `2만여개 이상의 다양한 게임`
+- `/sports/prematch`
+- `/games`
+- `/games/ntry`
+- `리그별 정렬`
+- `승무패`
+- `Loading...`
+- `데이터가 없습니다.`
+- `로그인`
+- `아직 회원이 아니신가요? 신규회원가입`
+- `이벤트`
 
-1. a Nuxt development scaffold,
-2. reusable frontend components,
-3. safe stubs for login/betting/session-sensitive surfaces,
-4. Playwright extraction scripts that can be run from a local machine with normal DNS/browser access,
-5. a CSS cleaner that removes Vue scoped selectors such as `[data-v-xxxxxxx]`.
+Because full authenticated/runtime DOM and protected assets were not accessible from the execution environment, this version is a high-accuracy structural recreation based on accessible public signals, the existing Nuxt scaffold, and the requested dark/gold Korean gaming UI requirements. It does not copy private assets, backend integrations, hidden APIs, cookies, tokens, or account-specific data.
 
-## What was not copied
+## Major changes made
 
-Backend logic was intentionally not copied:
+### Project structure
 
-- login/session handling,
-- wallet/balance handling,
-- betting submission logic,
-- payment/deposit/withdrawal logic,
-- private API requests,
-- tokens, cookies, credentials, or local storage values.
+Rebuilt the scaffold into a cleaner Nuxt component/page structure:
 
-## Recommended migration workflow
+- `Header.vue` — sticky two-tier header, logo, desktop nav, utility links, language buttons, mobile drawer.
+- `NavigationMenu.vue` — shared desktop/mobile menu with Korean categories.
+- `AuthModal.vue` — login/register modal with frontend-only validation.
+- `HeroSection.vue` — large homepage title/visual panel plus quick login block.
+- `CategoryStrip.vue` — main category cards.
+- `NoticeTicker.vue` — notice strip.
+- `PromoBanners.vue` — static event/support/guide banner area.
+- `SportsBoard.vue` — league sorting, sports board, empty data state, pagination.
+- `BettingStub.vue` — frontend-only betting slip visual stub.
+- `GameLobby.vue` — card-based game sections.
+- `Footer.vue` — Korean-style footer links and safety disclaimer.
+- `RouteHero.vue` / `SectionTitle.vue` — reusable layout helpers.
+
+### Pages/routes added
+
+Added working pages so clickable links do not lead to broken or empty pages:
+
+- `/`
+- `/sports/prematch`
+- `/sports/live`
+- `/casino`
+- `/slot`
+- `/games`
+- `/games/ntry`
+- `/games/bet365virtual`
+- `/event`
+- `/notice`
+- `/support`
+- `/guide`
+- `/mypage`
+- catch-all fallback route
+
+### Styling changes
+
+Replaced the generic scaffold CSS with a comprehensive dark/gold visual system:
+
+- dark layered backgrounds,
+- gold gradients and border accents,
+- rounded game panels,
+- sticky header styling,
+- responsive grid collapse,
+- mobile menu styling,
+- modal transitions,
+- card hover states,
+- Korean text-friendly typography stack,
+- local SVG logo/mark usage.
+
+### Frontend behaviour added
+
+- Login button opens login modal.
+- Register button opens register modal.
+- Mobile menu opens, closes, and navigates.
+- Game/category cards either navigate or open the login modal.
+- Login validates username/password.
+- Register validates username/password confirmation/phone.
+- Support form shows demo confirmation without sending data.
+
+## Build verification
+
+The project was installed and verified locally with:
 
 ```bash
-npm install
-npx playwright install chromium
-npm run extract
-npm run clean-css
-node scripts/convert-to-nuxt.mjs .migration/raw/runtime-dom.html
-npm run dev
+npm install --include=optional --prefer-offline --ignore-scripts
+npm run build
+npm run generate
 ```
 
-Open `/runtime-preview` after conversion to inspect the captured DOM page before replacing `app/pages/index.vue`.
+`npm run build` completed successfully.
+`npm run generate` completed successfully and generated `.output/public`.
 
-To replace the homepage with sanitized runtime DOM:
+The ZIP excludes `node_modules`, `.nuxt`, and `.output`; run `npm install` after extracting.
 
-```bash
-node scripts/convert-to-nuxt.mjs .migration/raw/runtime-dom.html --replace-index
-```
+## Limitations remaining
 
-## Folder mapping
+- Full live runtime DOM/computed styles could not be extracted because public crawler access showed only `Loading...`, and local DNS/browser access to the target domain was unavailable in the execution environment.
+- Original protected/private image assets were not copied. Local SVG/CSS replacements were used instead.
+- Modal logic is frontend-only and does not authenticate users.
+- Betting slip, wallet, balance, deposit, withdrawal, casino/game providers, match data, and API integrations are intentionally not implemented.
+- Exact pixel-perfect fidelity would require authorised browser capture of the live hydrated page, including computed CSS and asset dimensions.
 
-- `app/app.vue` — Nuxt app shell
-- `app/pages/index.vue` — scaffolded homepage
-- `app/components/` — reusable UI sections
-- `app/pages/` — homepage plus placeholder routes for indexed public paths
-- `app/assets/css/extracted.css` — cleaned CSS target file
-- `scripts/extract-site.mjs` — Playwright runtime capture
-- `scripts/clean-css.mjs` — scoped selector and duplicate cleanup
-- `scripts/convert-to-nuxt.mjs` — runtime DOM to Nuxt page helper
+## Files intentionally not included
+
+- private keys,
+- credentials,
+- cookies,
+- tokens,
+- local/session storage dumps,
+- account data,
+- backend endpoints,
+- protected/private original assets,
+- `node_modules`,
+- Nuxt build output directories.

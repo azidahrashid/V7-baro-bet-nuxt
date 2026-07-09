@@ -6,21 +6,38 @@ export default defineNuxtConfig({
   app: {
     baseURL: process.env.NUXT_APP_BASE_URL || '/',
     head: {
-      title: 'BAROBET Migration Scaffold',
+      title: 'BAROBET Frontend Recreation',
       meta: [
-        { name: 'description', content: 'Nuxt development scaffold generated from the public BAROBET frontend structure.' },
+        { name: 'description', content: 'Static Nuxt frontend recreation for BAROBET-style Korean gaming UI development/testing.' },
         { name: 'robots', content: 'noindex, nofollow' }
+      ],
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/assets/barobet-mark.svg' }
       ]
     }
   },
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/']
+      routes: [
+        '/',
+        '/sports/prematch',
+        '/sports/live',
+        '/casino',
+        '/slot',
+        '/games',
+        '/games/bet365virtual',
+        '/games/ntry',
+        '/event',
+        '/notice',
+        '/support',
+        '/guide',
+        '/mypage'
+      ]
     }
   },
   routeRules: {
-    '/': { prerender: true }
+    '/**': { prerender: true }
   },
   typescript: {
     strict: true

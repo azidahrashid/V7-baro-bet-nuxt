@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="BAROBET mark">
+  <defs>
+    <linearGradient id="g" x1="16" x2="80" y1="12" y2="84" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE08A"/>
+      <stop offset=".46" stop-color="#C99530"/>
+      <stop offset="1" stop-color="#6F4613"/>
+    </linearGradient>
+    <radialGradient id="r" cx="36" cy="28" r="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff3bf" stop-opacity=".9"/>
+      <stop offset=".55" stop-color="#be8424" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#0a0c10" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="48" cy="48" r="44" fill="#0A0C10" stroke="url(#g)" stroke-width="4"/>
+  <circle cx="48" cy="48" r="38" fill="url(#r)" opacity=".75"/>
+  <path d="M30 69V27h21.5c9.2 0 15.4 4.5 15.4 11.7 0 4.6-2.5 8.1-6.5 9.8 5.1 1.6 8.3 5.2 8.3 10.3 0 7.7-6.5 12.2-16.8 12.2H30Zm13.1-25.2h7.2c2.8 0 4.7-1.5 4.7-3.9 0-2.5-1.8-3.9-4.7-3.9h-7.2v7.8Zm0 16.5h8.7c3.2 0 5-1.6 5-4.2 0-2.6-1.9-4.1-5-4.1h-8.7v8.3Z" fill="url(#g)"/>
+</svg>

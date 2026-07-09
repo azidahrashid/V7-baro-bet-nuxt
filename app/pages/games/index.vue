@@ -1,10 +1,11 @@
 <template>
-  <div class="route-layout-single">
-    <RoutePlaceholder
-      eyebrow="Games"
-      title="Game lobby"
-      description="Placeholder route for the public /games path. Replace static cards with your own authorised provider catalogue integration."
+  <div>
+    <RouteHero
+      eyebrow="GAMES"
+      title="게임 전체"
+      description="미니게임, 가상게임, 슬롯, 카지노로 연결되는 통합 게임 메뉴입니다."
     />
-    <GameGrid />
+    <CategoryStrip />
+    <GameLobby />
   </div>
 </template>
